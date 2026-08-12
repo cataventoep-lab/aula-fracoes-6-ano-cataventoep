@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frações — Aula interativa · 6º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#FDFAF3;
+  --tinta:#14213D;
+  --lapis:#6F7A90;
+  --menta:#0F9E99;
+  --menta-claro:#D6F1EF;
+  --melancia:#EF4B5C;
+  --melancia-claro:#FDE1E4;
+  --uva:#6C4FD8;
+  --uva-claro:#E7E1FB;
+  --sol:#FFC145;
+  --sol-claro:#FFF0CE;
+  --linha:rgba(20,33,61,.10);
+  --sombra:0 2px 0 var(--tinta);
+  --raio:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--papel);
+  background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--tinta);
+  font-family:"Nunito",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px 90px}
+
+/* ---------- Cabeçalho ---------- */
+header.capa{
+  padding:56px 0 30px;
+  text-align:center;
+}
+.eyebrow{
+  font-family:"Space Grotesk",monospace;
+  font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--menta);font-weight:700;
+}
+h1{
+  font-family:"Bricolage Grotesque","Nunito",sans-serif;
+  font-weight:800;font-size:clamp(2.6rem,9vw,4.6rem);
+  line-height:.95;margin:.15em 0 .25em;letter-spacing:-.03em;
+}
+h1 .barra{
+  display:inline-block;border-bottom:8px solid var(--sol);
+  padding-bottom:2px;
+}
+.sub{max-width:520px;margin:0 auto;color:var(--lapis);font-size:1.05rem}
+
+/* ---------- Navegação ---------- */
+nav.mapa{
+  position:sticky;top:0;z-index:40;
+  background:rgba(253,250,243,.93);
+  backdrop-filter:blur(6px);
+  border-bottom:2px solid var(--tinta);
+  margin-bottom:34px;
+}
+.mapa-inner{
+  max-width:940px;margin:0 auto;padding:10px 12px;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;
+}
+.mapa a{
+  flex:0 0 auto;text-decoration:none;color:var(--tinta);
+  font-size:.82rem;font-weight:700;
+  border:2px solid var(--tinta);border-radius:999px;
+  padding:5px 13px;background:#fff;white-space:nowrap;
+}
+.mapa a:hover{background:var(--sol)}
+.mapa a .n{font-family:"Space Grotesk",monospace;color:var(--menta);margin-right:5px}
+
+/* ---------- Seções ---------- */
+section.etapa{margin:0 0 60px;scroll-margin-top:74px}
+.etapa-topo{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.numero{
+  flex:0 0 auto;
+  width:52px;height:52px;border-radius:50%;
+  border:3px solid var(--tinta);background:var(--sol);
+  display:grid;place-items:center;
+  font-family:"Space Grotesk",monospace;font-weight:700;font-size:1.3rem;
+  box-shadow:3px 3px 0 var(--tinta);
+}
+h2{
+  font-family:"Bricolage Grotesque","Nunito",sans-serif;
+  font-weight:800;font-size:clamp(1.5rem,4.6vw,2.1rem);
+  margin:.15em 0 .05em;line-height:1.1;letter-spacing:-.02em;
+}
+.meta{font-family:"Space Grotesk",monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lapis)}
+h3{font-family:"Bricolage Grotesque","Nunito",sans-serif;font-size:1.12rem;margin:26px 0 8px}
+
+.card{
+  background:#fff;border:2px solid var(--tinta);border-radius:var(--raio);
+  padding:20px;box-shadow:5px 5px 0 var(--tinta);margin:18px 0;
+}
+.card.suave{box-shadow:none;border:2px dashed var(--linha);background:rgba(255,255,255,.6)}
+.card h4{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem}
+
+.destaque{
+  border-left:6px solid var(--menta);background:var(--menta-claro);
+  padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;
+}
+.destaque.aviso{border-color:var(--melancia);background:var(--melancia-claro)}
+.destaque.dica{border-color:var(--sol);background:var(--sol-claro)}
+.destaque strong{font-family:"Bricolage Grotesque",sans-serif}
+
+/* ---------- Frações ---------- */
+.frac{
+  display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;font-family:"Space Grotesk",monospace;font-weight:700;
+  line-height:1.05;margin:0 3px;
+}
+.frac .num{padding:0 5px}
+.frac .den{padding:0 5px;border-top:3px solid currentColor;margin-top:2px}
+.frac.g{font-size:1.9rem}
+.frac.gg{font-size:2.6rem}
+.misto{display:inline-flex;align-items:center;gap:5px;font-family:"Space Grotesk",monospace;font-weight:700}
+.misto .inteiro{font-size:2.2rem}
+
+/* ---------- Controles ---------- */
+.controles{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-bottom:14px}
+.ctrl{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:1}
+.ctrl label{font-family:"Space Grotesk",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lapis)}
+input[type=range]{width:100%;accent-color:var(--menta);height:24px}
+.valor{font-family:"Space Grotesk",monospace;font-weight:700;color:var(--menta)}
+
+button{font-family:"Nunito",sans-serif}
+.btn{
+  border:2px solid var(--tinta);background:#fff;color:var(--tinta);
+  border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;
+  box-shadow:3px 3px 0 var(--tinta);transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn:hover{background:var(--sol-claro)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--tinta)}
+.btn.forte{background:var(--menta);color:#fff}
+.btn.forte:hover{background:#0c8480}
+.btn.mini{padding:4px 11px;font-size:.85rem;box-shadow:2px 2px 0 var(--tinta)}
+:focus-visible{outline:3px solid var(--uva);outline-offset:3px}
+
+/* ---------- Visual das figuras ---------- */
+.figuras{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:10px 0}
+svg .fatia{fill:#fff;stroke:var(--tinta);stroke-width:2.5;transition:fill .18s ease}
+svg .fatia.cheia{fill:var(--menta)}
+svg .fatia.clicavel{cursor:pointer}
+svg .fatia.clicavel:hover{fill:var(--menta-claro)}
+svg .fatia.cheia.clicavel:hover{fill:#0c8480}
+
+.barra-eq{display:flex;border:2.5px solid var(--tinta);border-radius:8px;overflow:hidden;height:52px;width:100%;max-width:420px}
+.barra-eq div{flex:1;border-right:2px solid var(--tinta)}
+.barra-eq div:last-child{border-right:none}
+.barra-eq div.cheio{background:var(--uva)}
+
+/* ---------- Tabelas e grades ---------- */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tipo{border:2px solid var(--tinta);border-radius:var(--raio);padding:14px;background:#fff}
+.tipo.p{border-color:var(--menta);background:var(--menta-claro)}
+.tipo.i{border-color:var(--melancia);background:var(--melancia-claro)}
+.tipo.a{border-color:var(--uva);background:var(--uva-claro)}
+.tipo b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.02rem;margin-bottom:4px}
+.tipo span{font-size:.92rem;color:var(--tinta)}
+
+.regras{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.regras li{
+  background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:8px 12px;
+  display:flex;gap:10px;align-items:baseline;font-size:.95rem;
+}
+.regras li b{font-family:"Space Grotesk",monospace;color:var(--menta);font-size:1.1rem;flex:0 0 auto}
+
+.passos{counter-reset:p;list-style:none;padding:0;margin:14px 0}
+.passos li{
+  counter-increment:p;position:relative;padding:8px 0 8px 42px;border-bottom:1px dashed var(--linha);
+}
+.passos li:last-child{border-bottom:none}
+.passos li::before{
+  content:counter(p);position:absolute;left:0;top:8px;
+  width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;
+  display:grid;place-items:center;font-family:"Space Grotesk",monospace;font-size:.85rem;font-weight:700;
+}
+
+.saida{
+  font-family:"Space Grotesk",monospace;background:var(--tinta);color:#fff;
+  border-radius:10px;padding:14px 16px;margin-top:12px;line-height:1.9;
+}
+.saida .ok{color:var(--sol)}
+.entrada{
+  font-family:"Space Grotesk",monospace;font-weight:700;font-size:1rem;
+  border:2px solid var(--tinta);border-radius:8px;padding:6px 8px;width:70px;text-align:center;
+  background:#fff;color:var(--tinta);
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{
+  border:2px solid var(--tinta);border-radius:999px;background:#fff;
+  padding:6px 14px;cursor:pointer;font-weight:700;font-size:.9rem;
+}
+.chip.sel{background:var(--tinta);color:#fff}
+
+/* ---------- Quiz ---------- */
+.quiz-topo{
+  border:3px solid var(--tinta);border-radius:var(--raio);background:var(--uva);color:#fff;
+  padding:22px;box-shadow:6px 6px 0 var(--tinta);margin-bottom:20px;
+}
+.quiz-topo h2{margin:0 0 4px;color:#fff}
+.quiz-topo p{margin:0;opacity:.92}
+.progresso{height:14px;border:2px solid var(--tinta);border-radius:999px;background:#fff;overflow:hidden;margin:16px 0 24px;position:sticky;top:56px;z-index:30}
+.progresso i{display:block;height:100%;width:0;background:var(--menta);transition:width .3s ease}
+
+.q{background:#fff;border:2px solid var(--tinta);border-radius:var(--raio);padding:18px 20px;margin-bottom:16px;box-shadow:4px 4px 0 var(--tinta)}
+.q .qnum{font-family:"Space Grotesk",monospace;font-size:.75rem;letter-spacing:.14em;color:var(--lapis);text-transform:uppercase}
+.q .enunciado{font-weight:700;margin:6px 0 12px;font-size:1.05rem}
+.ops{display:grid;gap:8px}
+.op{
+  text-align:left;border:2px solid var(--tinta);background:#fff;border-radius:10px;
+  padding:9px 14px;cursor:pointer;font-size:1rem;font-weight:600;display:flex;gap:10px;align-items:center;
+}
+.op:hover:not(:disabled){background:var(--sol-claro)}
+.op .letra{
+  font-family:"Space Grotesk",monospace;font-weight:700;
+  width:24px;height:24px;border-radius:50%;border:2px solid var(--tinta);
+  display:grid;place-items:center;font-size:.8rem;flex:0 0 auto;
+}
+.op.certo{background:var(--menta-claro);border-color:var(--menta)}
+.op.errado{background:var(--melancia-claro);border-color:var(--melancia)}
+.op:disabled{cursor:default;opacity:.95}
+.resposta-livre{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.feedback{margin-top:12px;font-size:.95rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.mostrar{display:block}
+.feedback.bom{background:var(--menta-claro);border-left:5px solid var(--menta)}
+.feedback.ruim{background:var(--melancia-claro);border-left:5px solid var(--melancia)}
+
+.placar{
+  border:3px solid var(--tinta);border-radius:var(--raio);background:var(--sol);
+  padding:26px;text-align:center;box-shadow:6px 6px 0 var(--tinta);display:none;
+}
+.placar.mostrar{display:block}
+.placar .nota{font-family:"Bricolage Grotesque",sans-serif;font-size:3.4rem;font-weight:800;line-height:1}
+footer{text-align:center;color:var(--lapis);font-size:.85rem;padding:30px 0 0;border-top:2px solid var(--linha);margin-top:40px}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .card{padding:15px;box-shadow:4px 4px 0 var(--tinta)}
+  .numero{width:44px;height:44px;font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="mapa">
+  <div class="mapa-inner">
+    <a href="#e1"><span class="n">1</span>O que é fração</a>
+    <a href="#e2"><span class="n">2</span>Leitura</a>
+    <a href="#e3"><span class="n">3</span>Própria, imprópria e aparente</a>
+    <a href="#e4"><span class="n">4</span>Número misto</a>
+    <a href="#e5"><span class="n">5</span>Misto → imprópria</a>
+    <a href="#e6"><span class="n">6</span>Imprópria → misto</a>
+    <a href="#e7"><span class="n">7</span>Equivalentes</a>
+    <a href="#e8"><span class="n">8</span>Irredutível</a>
+    <a href="#quiz">★ Questionário</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="capa">
+  <div class="eyebrow">Matemática · 6º ano</div>
+  <h1>Fatiando <span class="barra">frações</span></h1>
+  <p class="sub">Oito etapas, uma de cada vez. Em cada uma você mexe, testa e vê o que acontece — no fim, um questionário para conferir tudo.</p>
+</header>
+
+<!-- ============ LABORATÓRIO ============ -->
+<div class="card" id="lab">
+  <div class="eyebrow">Laboratório de frações</div>
+  <h3 style="margin-top:2px">Mexa nos números e veja a fração mudar</h3>
+  <p style="margin-top:0;color:var(--lapis);font-size:.95rem">Este painel vai te acompanhar na aula inteira. Volte aqui sempre que quiser conferir uma ideia nova.</p>
+  <div class="controles">
+    <div class="ctrl">
+      <label>Numerador — quantas partes eu peguei: <span class="valor" id="labNumVal">3</span></label>
+      <input type="range" id="labNum" min="1" max="16" value="3">
+    </div>
+    <div class="ctrl">
+      <label>Denominador — em quantas partes dividi: <span class="valor" id="labDenVal">4</span></label>
+      <input type="range" id="labDen" min="1" max="12" value="4">
+    </div>
+  </div>
+  <div class="figuras" id="labFig"></div>
+  <div class="saida" id="labSaida"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section class="etapa" id="e1">
+  <div class="etapa-topo">
+    <div class="numero">1</div>
+    <div>
+      <div class="meta">Revisão</div>
+      <h2>O que é uma fração</h2>
+    </div>
+  </div>
+
+  <p>Fração é <strong>parte de um todo</strong>. O "todo" pode ser uma pizza, uma barra de chocolate, uma turma de alunos ou um litro de suco. A regra de ouro: <strong>todas as partes precisam ser do mesmo tamanho</strong>.</p>
+
+  <div class="card">
+    <h4>As duas partes de uma fração</h4>
+    <div style="display:flex;gap:26px;align-items:center;flex-wrap:wrap">
+      <div class="frac gg" style="color:var(--tinta)"><span class="num" style="color:var(--melancia)">3</span><span class="den" style="color:var(--menta)">4</span></div>
+      <ul style="margin:0;padding-left:18px">
+        <li><strong style="color:var(--melancia)">Numerador (em cima)</strong> — quantas partes eu peguei.</li>
+        <li><strong style="color:var(--menta)">Denominador (embaixo)</strong> — em quantas partes o todo foi dividido.</li>
+        <li><strong>Traço de fração</strong> — significa "dividido por". Então <span class="frac"><span class="num">3</span><span class="den">4</span></span> também é 3 ÷ 4.</li>
+      </ul>
+    </div>
+    <div class="destaque dica"><strong>Truque para nunca mais esquecer:</strong> o <em>D</em>enominador fica embaixo porque ele <em>D</em>ivide o todo primeiro. Só depois você conta quantas partes pegou.</div>
+  </div>
+
+  <div class="card">
+    <h4>Pinte a pizza e descubra a fração</h4>
+    <p style="margin-top:0;font-size:.95rem;color:var(--lapis)">Clique nas fatias para pintar ou despintar. Mude o número de fatias no botão.</p>
+    <div class="chips" id="pizzaChips"></div>
+    <div class="figuras" id="pizzaFig"></div>
+    <div class="saida" id="pizzaSaida"></div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="etapa" id="e2">
+  <div class="etapa-topo">
+    <div class="numero">2</div>
+    <div>
+      <div class="meta">Etapa 2</div>
+      <h2>Como se lê uma fração</h2>
+    </div>
+  </div>
+
+  <p>Ler é fácil: fale o <strong>numerador</strong> normalmente e depois dê o "sobrenome" que vem do <strong>denominador</strong>.</p>
+
+  <ol class="passos">
+    <li>Diga o número de cima: <em>um, dois, três, quatro…</em></li>
+    <li>Olhe o número de baixo e use o nome dele: <em>2 = meio, 3 = terço, 4 = quarto, 5 = quinto, 6 = sexto, 7 = sétimo, 8 = oitavo, 9 = nono, 10 = décimo</em>.</li>
+    <li>Se o de cima for maior que 1, coloque o nome no plural: <span class="frac"><span class="num">2</span><span class="den">3</span></span> = dois <strong>terços</strong>.</li>
+    <li>De 11 para cima, use <strong>"avos"</strong>: <span class="frac"><span class="num">3</span><span class="den">11</span></span> = três onze avos; <span class="frac"><span class="num">5</span><span class="den">20</span></span> = cinco vinte avos.</li>
+  </ol>
+
+  <div class="destaque aviso"><strong>Cuidado com o 10 e o 100:</strong> <span class="frac"><span class="num">1</span><span class="den">10</span></span> é "um décimo" e <span class="frac"><span class="num">1</span><span class="den">100</span></span> é "um centésimo" — esses dois têm nome próprio e não usam "avos".</div>
+
+  <div class="card">
+    <h4>Treine a leitura</h4>
+    <p style="margin-top:0;font-size:.95rem;color:var(--lapis)">Leia em voz alta antes de clicar em conferir.</p>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div class="frac gg" id="leituraFrac"></div>
+      <div>
+        <button class="btn forte" id="btnLeitura">Conferir leitura</button>
+        <button class="btn" id="btnSortear">Sortear outra</button>
+      </div>
+    </div>
+    <div class="saida" id="leituraSaida">Clique em <b>Conferir leitura</b> quando estiver pronto.</div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="etapa" id="e3">
+  <div class="etapa-topo">
+    <div class="numero">3</div>
+    <div>
+      <div class="meta">Etapa 3</div>
+      <h2>Própria, imprópria ou aparente</h2>
+    </div>
+  </div>
+
+  <p>Toda fração cabe em uma dessas três caixas. Para descobrir qual, você só compara o número de cima com o de baixo.</p>
+
+  <div class="grade">
+    <div class="tipo p">
+      <b>PRÓPRIA</b>
+      <span>Numerador <strong>menor</strong> que o denominador.<br>Vale <strong>menos que 1 inteiro</strong>.</span>
+      <div class="figuras"><span class="frac g">
+        <span class="num">3</span><span class="den">5</span></span></div>
+    </div>
+    <div class="tipo i">
+      <b>IMPRÓPRIA</b>
+      <span>Numerador <strong>maior</strong> que o denominador.<br>Vale <strong>mais que 1 inteiro</strong>.</span>
+      <div class="figuras"><span class="frac g"><span class="num">7</span><span class="den">2</span></span></div>
+    </div>
+    <div class="tipo a">
+      <b>APARENTE</b>
+      <span>O numerador é <strong>divisível</strong> pelo denominador.<br>Dá um <strong>número inteiro exato</strong>.</span>
+      <div class="figuras"><span class="frac g"><span class="num">8</span><span class="den">8</span></span><span class="frac g"><span class="num">6</span><span class="den">2</span></span></div>
+    </div>
+  </div>
+
+  <div class="destaque"><strong>Passo a passo para classificar:</strong> 1) O de cima é menor que o de baixo? → própria. 2) A divisão de cima por baixo dá exata, sem sobrar resto? → aparente. 3) O de cima é maior mas sobra resto? → imprópria.</div>
+  <div class="destaque aviso"><strong>Atenção na pegadinha:</strong> <span class="frac"><span class="num">8</span><span class="den">8</span></span> vale exatamente 1 inteiro e <span class="frac"><span class="num">6</span><span class="den">2</span></span> vale 3 inteiros. Por isso as duas são <strong>aparentes</strong>: elas só "aparentam" ser fração, mas escondem um número inteiro.</div>
+
+  <div class="card">
+    <h4>Classifique você mesmo</h4>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div class="frac gg" id="clasFrac"></div>
+      <div class="chips">
+        <button class="chip" data-tipo="propria">Própria</button>
+        <button class="chip" data-tipo="impropria">Imprópria</button>
+        <button class="chip" data-tipo="aparente">Aparente</button>
+      </div>
+    </div>
+    <div class="saida" id="clasSaida">Acertos: <b id="clasPlacar">0</b> · Escolha uma das três caixas.</div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="etapa" id="e4">
+  <div class="etapa-topo">
+    <div class="numero">4</div>
+    <div>
+      <div class="meta">Etapa 4</div>
+      <h2>Número misto</h2>
+    </div>
+  </div>
+
+  <p>Número misto é o jeito de escrever <strong>inteiros e fração juntos</strong>, como quando você diz "duas pizzas e meia".</p>
+
+  <div class="card">
+    <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center">
+      <div class="figuras" id="mistoDemo"></div>
+      <div class="misto"><span class="inteiro">2</span><span class="frac g"><span class="num">5</span><span class="den">8</span></span></div>
+    </div>
+    <ul>
+      <li>O <strong>2</strong> são os dois círculos <strong>completos</strong>: dois inteiros.</li>
+      <li>O <span class="frac"><span class="num">5</span><span class="den">8</span></span> é a parte pintada do terceiro círculo, que ficou pela metade do caminho.</li>
+      <li>Lê-se: <strong>dois inteiros e cinco oitavos</strong>.</li>
+    </ul>
+    <div class="destaque dica"><strong>Onde isso aparece na vida real:</strong> 1½ litro de refrigerante, 2¾ de hora de treino, 3½ metros de tecido. Número misto é a forma que a gente mais usa fora da escola.</div>
+  </div>
+
+  <div class="card">
+    <h4>Monte o número misto</h4>
+    <p style="margin-top:0;font-size:.95rem;color:var(--lapis)">Escolha quantos círculos inteiros e quanto sobra no último.</p>
+    <div class="controles">
+      <div class="ctrl">
+        <label>Inteiros: <span class="valor" id="miNVal">2</span></label>
+        <input type="range" id="miN" min="1" max="4" value="2">
+      </div>
+      <div class="ctrl">
+        <label>Partes do último círculo: <span class="valor" id="miPVal">3</span></label>
+        <input type="range" id="miP" min="1" max="7" value="3">
+      </div>
+      <div class="ctrl">
+        <label>Dividido em: <span class="valor" id="miDVal">8</span></label>
+        <input type="range" id="miD" min="2" max="8" value="8">
+      </div>
+    </div>
+    <div class="figuras" id="miFig"></div>
+    <div class="saida" id="miSaida"></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="etapa" id="e5">
+  <div class="etapa-topo">
+    <div class="numero">5</div>
+    <div>
+      <div class="meta">Etapa 5</div>
+      <h2>Número misto → fração imprópria</h2>
+    </div>
+  </div>
+
+  <p>Aqui você desmonta os inteiros em fatias e junta tudo numa fração só.</p>
+
+  <ol class="passos">
+    <li><strong>Multiplique</strong> o número inteiro pelo denominador.</li>
+    <li><strong>Some</strong> o resultado com o numerador.</li>
+    <li>Esse total vira o <strong>novo numerador</strong>.</li>
+    <li>O <strong>denominador continua o mesmo</strong> — o tamanho da fatia não muda!</li>
+  </ol>
+
+  <div class="destaque dica"><strong>Rima que ajuda:</strong> "de baixo pra cima, multiplica; do lado, soma". O denominador nunca é alterado.</div>
+
+  <div class="card">
+    <h4>Máquina de converter</h4>
+    <div class="resposta-livre">
+      <input class="entrada" type="number" id="m2iInt" value="2" min="0" max="20" aria-label="parte inteira">
+      <span class="frac g"><span class="num"><input class="entrada" type="number" id="m2iNum" value="5" min="0" max="20" aria-label="numerador"></span><span class="den"><input class="entrada" type="number" id="m2iDen" value="8" min="1" max="20" aria-label="denominador"></span></span>
+      <button class="btn forte" id="m2iBtn">Transformar</button>
+    </div>
+    <div class="saida" id="m2iSaida"></div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="etapa" id="e6">
+  <div class="etapa-topo">
+    <div class="numero">6</div>
+    <div>
+      <div class="meta">Etapa 6</div>
+      <h2>Fração imprópria → número misto</h2>
+    </div>
+  </div>
+
+  <p>Agora é o caminho de volta: você descobre quantos inteiros dá para montar com aquelas fatias todas.</p>
+
+  <ol class="passos">
+    <li><strong>Divida</strong> o numerador pelo denominador.</li>
+    <li>O <strong>quociente</strong> (resultado) é a parte <strong>inteira</strong>.</li>
+    <li>O <strong>resto</strong> vira o novo <strong>numerador</strong>.</li>
+    <li>O <strong>denominador continua o mesmo</strong>.</li>
+  </ol>
+
+  <div class="destaque aviso"><strong>Se o resto for zero</strong>, a fração era aparente: o resultado é só um número inteiro, sem fração nenhuma sobrando. Exemplo: <span class="frac"><span class="num">12</span><span class="den">4</span></span> = 3.</div>
+
+  <div class="card">
+    <h4>Máquina de converter (ao contrário)</h4>
+    <div class="resposta-livre">
+      <span class="frac g"><span class="num"><input class="entrada" type="number" id="i2mNum" value="21" min="1" max="200" aria-label="numerador"></span><span class="den"><input class="entrada" type="number" id="i2mDen" value="8" min="1" max="20" aria-label="denominador"></span></span>
+      <button class="btn forte" id="i2mBtn">Transformar</button>
+    </div>
+    <div class="saida" id="i2mSaida"></div>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="etapa" id="e7">
+  <div class="etapa-topo">
+    <div class="numero">7</div>
+    <div>
+      <div class="meta">Etapa 7</div>
+      <h2>Frações equivalentes</h2>
+    </div>
+  </div>
+
+  <p>Duas frações são <strong>equivalentes</strong> quando estão escritas de jeitos diferentes mas valem <strong>a mesma quantidade</strong>. Metade de uma pizza é a mesma coisa que 2 fatias de 4, ou 4 fatias de 8.</p>
+
+  <div class="destaque"><strong>Como criar equivalentes:</strong> multiplique (ou divida) <strong>o de cima e o de baixo pelo mesmo número</strong>. Fazer só com um dos dois muda o valor da fração e está errado.</div>
+
+  <div class="card">
+    <h4>Fábrica de equivalentes</h4>
+    <div class="controles">
+      <div class="ctrl" style="min-width:210px;flex:0 0 auto">
+        <label>Fração de partida</label>
+        <div class="chips" id="eqBase">
+          <button class="chip sel" data-n="1" data-d="2">1/2</button>
+          <button class="chip" data-n="2" data-d="3">2/3</button>
+          <button class="chip" data-n="3" data-d="4">3/4</button>
+          <button class="chip" data-n="1" data-d="5">1/5</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label>Multiplicar em cima e embaixo por: <span class="valor" id="eqMVal">2</span></label>
+        <input type="range" id="eqM" min="1" max="6" value="2">
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+      <div class="barra-eq" id="eqBarra1"></div>
+      <span style="font-family:'Space Grotesk';font-weight:700;font-size:1.5rem">=</span>
+      <div class="barra-eq" id="eqBarra2"></div>
+    </div>
+    <div class="saida" id="eqSaida"></div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="etapa" id="e8">
+  <div class="etapa-topo">
+    <div class="numero">8</div>
+    <div>
+      <div class="meta">Etapa 8</div>
+      <h2>Fração irredutível</h2>
+    </div>
+  </div>
+
+  <p>Transformar uma fração em irredutível é <strong>reduzi-la o máximo possível</strong>: dividir o numerador e o denominador pelo mesmo número até não dar mais para dividir. O valor não muda — você só escreve a fração do jeito mais simples.</p>
+
+  <div class="card">
+    <h4>Como saber por qual número dá para dividir</h4>
+    <ul class="regras">
+      <li><b>2</b><span>o número tem que ser par</span></li>
+      <li><b>3</b><span>some os algarismos e veja se o resultado está na tabuada do 3</span></li>
+      <li><b>4</b><span>termina em 00 ou os dois últimos algarismos formam um número divisível por 4</span></li>
+      <li><b>5</b><span>termina em 0 ou 5</span></li>
+      <li><b>6</b><span>segue a regra do 2 <em>e</em> a do 3 ao mesmo tempo</span></li>
+      <li><b>7</b><span>não tem regra — precisa testar dividindo</span></li>
+      <li><b>8</b><span>termina em 000 ou os três últimos algarismos são divisíveis por 8</span></li>
+      <li><b>9</b><span>mesma regra do 3, mas a soma tem que cair na tabuada do 9</span></li>
+      <li><b>10</b><span>termina em 0</span></li>
+    </ul>
+    <div class="destaque dica"><strong>Exemplo da regra do 3:</strong> em 36, some 3 + 6 = 9. O 9 está na tabuada do 3, então 36 é divisível por 3. Em 42, some 4 + 2 = 6 — também dá. Por isso <span class="frac"><span class="num">36</span><span class="den">42</span></span> pode ser dividida por 2, por 3 ou direto por 6.</div>
+  </div>
+
+  <div class="card">
+    <h4>Simplificador passo a passo</h4>
+    <p style="margin-top:0;font-size:.95rem;color:var(--lapis)">Digite uma fração e veja cada divisão até chegar na irredutível.</p>
+    <div class="resposta-livre">
+      <span class="frac g"><span class="num"><input class="entrada" type="number" id="simNum" value="36" min="1" max="999" aria-label="numerador"></span><span class="den"><input class="entrada" type="number" id="simDen" value="42" min="1" max="999" aria-label="denominador"></span></span>
+      <button class="btn forte" id="simBtn">Simplificar</button>
+      <button class="btn" id="simEx">Usar exemplo 16/24</button>
+    </div>
+    <div class="saida" id="simSaida"></div>
+  </div>
+
+  <div class="destaque"><strong>Como saber que chegou ao fim?</strong> Quando não existir mais nenhum número (além do 1) que divida os dois ao mesmo tempo. Em <span class="frac"><span class="num">6</span><span class="den">7</span></span>, por exemplo, não dá mais: ela já é irredutível.</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="etapa" id="quiz">
+  <div class="quiz-topo">
+    <div class="eyebrow" style="color:var(--sol)">Questionário final</div>
+    <h2>Hora de mostrar o que você aprendeu</h2>
+    <p>16 questões sobre tudo o que vimos. Responda com calma: depois de escolher, aparece a explicação na hora. No fim você recebe sua nota.</p>
+  </div>
+
+  <div class="progresso"><i id="barra"></i></div>
+  <div id="listaQ"></div>
+
+  <div style="text-align:center;margin:20px 0">
+    <button class="btn forte" id="btnResultado">Ver meu resultado</button>
+    <button class="btn" id="btnRefazer">Refazer do zero</button>
+  </div>
+
+  <div class="placar" id="placar"></div>
+</section>
+
+<footer>Aula interativa de frações · conteúdo baseado nas fichas de Frações, Números Mistos e Fração Irredutível.</footer>
+</div>
+
+<script>
+/* ============ utilidades ============ */
+const $=s=>document.querySelector(s);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+const UNI=["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","catorze","quinze","dezesseis"];
+const DEN={1:["inteiro","inteiros"],2:["meio","meios"],3:["terço","terços"],4:["quarto","quartos"],5:["quinto","quintos"],6:["sexto","sextos"],7:["sétimo","sétimos"],8:["oitavo","oitavos"],9:["nono","nonos"],10:["décimo","décimos"],100:["centésimo","centésimos"]};
+
+function lerFracao(n,d){
+  const plural=n>1?1:0;
+  let nome;
+  if(DEN[d]) nome=DEN[d][plural];
+  else nome=(UNI[d]||d)+" avos";
+  return (UNI[n]||n)+" "+nome;
+}
+function classificar(n,d){
+  if(n%d===0) return "aparente";
+  if(n<d) return "própria";
+  return "imprópria";
+}
+function fracHTML(n,d,cls){return `<span class="frac ${cls||''}"><span class="num">${n}</span><span class="den">${d}</span></span>`;}
+
+/* ============ desenho das figuras ============ */
+function pizza(total,cheias,size,clicavel,onClick){
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("width",size);svg.setAttribute("height",size);
+  svg.setAttribute("viewBox","0 0 100 100");
+  const cx=50,cy=50,r=45;
+  if(total===1){
+    const c=document.createElementNS(NS,"circle");
+    c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",r);
+    c.setAttribute("class","fatia"+(cheias>=1?" cheia":"")+(clicavel?" clicavel":""));
+    if(clicavel)c.addEventListener("click",()=>onClick(0));
+    svg.appendChild(c);return svg;
+  }
+  for(let i=0;i<total;i++){
+    const a1=-Math.PI/2+(2*Math.PI*i)/total;
+    const a2=-Math.PI/2+(2*Math.PI*(i+1))/total;
+    const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+    const x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    const big=(a2-a1)>Math.PI?1:0;
+    const p=document.createElementNS(NS,"path");
+    p.setAttribute("d",`M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${big} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`);
+    p.setAttribute("class","fatia"+(i<cheias?" cheia":"")+(clicavel?" clicavel":""));
+    if(clicavel)p.addEventListener("click",()=>onClick(i));
+    svg.appendChild(p);
+  }
+  return svg;
+}
+function grupoPizzas(cont,n,d,size){
+  cont.innerHTML="";
+  const inteiros=Math.floor(n/d), resto=n%d;
+  const total=Math.max(1,inteiros+(resto?1:0));
+  for(let i=0;i<total;i++){
+    const cheias=i<inteiros?d:resto;
+    cont.appendChild(pizza(d,cheias,size||90));
+  }
+}
+
+/* ============ Laboratório ============ */
+function atualizaLab(){
+  const n=+$("#labNum").value,d=+$("#labDen").value;
+  $("#labNumVal").textContent=n;$("#labDenVal").textContent=d;
+  grupoPizzas($("#labFig"),n,d,84);
+  const tipo=classificar(n,d);
+  const int=Math.floor(n/d),res=n%d;
+  const g=gcd(n,d);
+  let txt=`Fração: <b class="ok">${n}/${d}</b> &nbsp;·&nbsp; leitura: <b>${lerFracao(n,d)}</b><br>`;
+  txt+=`Classificação: <b class="ok">${tipo.toUpperCase()}</b><br>`;
+  txt+=`Em número misto: <b>${res===0?int+" (inteiro exato)":(int>0?int+" e "+res+"/"+d:"menos de 1 inteiro")}</b><br>`;
+  txt+=`Forma irredutível: <b class="ok">${n/g}/${d/g}</b>${g===1?" (já era irredutível)":" — dividi tudo por "+g}`;
+  $("#labSaida").innerHTML=txt;
+}
+$("#labNum").addEventListener("input",atualizaLab);
+$("#labDen").addEventListener("input",atualizaLab);
+atualizaLab();
+
+/* ============ 1 · Pizza clicável ============ */
+let pzTotal=6, pzEstado=[false,true,true,false,false,true];
+function montaPizza(){
+  const cont=$("#pizzaFig");cont.innerHTML="";
+  cont.appendChild(pizza(pzTotal,0,190,true,i=>{pzEstado[i]=!pzEstado[i];montaPizza();}));
+  // pintar de acordo com o estado individual
+  const fatias=cont.querySelectorAll(".fatia");
+  fatias.forEach((f,i)=>{if(pzEstado[i])f.classList.add("cheia");else f.classList.remove("cheia");});
+  const n=pzEstado.filter(Boolean).length;
+  $("#pizzaSaida").innerHTML=`Fatias pintadas: <b class="ok">${n}</b> de ${pzTotal} &nbsp;→&nbsp; ${fracHTML(n,pzTotal)} &nbsp;·&nbsp; lê-se <b>${n===0?"nenhuma parte":lerFracao(n,pzTotal)}</b>`;
+}
+const chips=$("#pizzaChips");
+[2,3,4,5,6,8].forEach(t=>{
+  const b=document.createElement("button");
+  b.className="chip"+(t===6?" sel":"");b.textContent=t+" fatias";
+  b.addEventListener("click",()=>{
+    pzTotal=t;pzEstado=new Array(t).fill(false);
+    chips.querySelectorAll(".chip").forEach(c=>c.classList.remove("sel"));
+    b.classList.add("sel");montaPizza();
+  });
+  chips.appendChild(b);
+});
+montaPizza();
+
+/* ============ 2 · Leitura ============ */
+let lnum=3,lden=5;
+function sorteiaLeitura(){
+  lden=[2,3,4,5,6,7,8,9,10,11,12][Math.floor(Math.random()*11)];
+  lnum=1+Math.floor(Math.random()*Math.min(9,lden+2));
+  $("#leituraFrac").innerHTML=`<span class="num">${lnum}</span><span class="den">${lden}</span>`;
+  $("#leituraSaida").innerHTML="Leia em voz alta e depois clique em <b>Conferir leitura</b>.";
+}
+$("#btnLeitura").addEventListener("click",()=>{
+  $("#leituraSaida").innerHTML=`<b class="ok">${lerFracao(lnum,lden)}</b> &nbsp;·&nbsp; ${lden>10?"denominador maior que 10 pede o \"avos\"":"nome próprio do denominador"}`;
+});
+$("#btnSortear").addEventListener("click",sorteiaLeitura);
+sorteiaLeitura();
+
+/* ============ 3 · Classificar ============ */
+let cn,cd,cAcertos=0;
+function sorteiaClas(){
+  cd=2+Math.floor(Math.random()*7);
+  cn=1+Math.floor(Math.random()*12);
+  $("#clasFrac").innerHTML=`<span class="num">${cn}</span><span class="den">${cd}</span>`;
+}
+document.querySelectorAll("#e3 .chip").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const certo=classificar(cn,cd);
+    const esc=b.dataset.tipo.replace("propria","própria").replace("imprópria","imprópria").replace("impropria","imprópria");
+    const acertou=esc===certo;
+    if(acertou)cAcertos++;
+    $("#clasPlacar").textContent=cAcertos;
+    $("#clasSaida").innerHTML=`${acertou?'<b class="ok">Isso!</b>':'<b>Ainda não.</b>'} ${cn}/${cd} é <b class="ok">${certo.toUpperCase()}</b> — ${certo==="aparente"?cn+" ÷ "+cd+" = "+(cn/cd)+" sem resto":certo==="própria"?"o de cima é menor que o de baixo":"o de cima é maior e sobra resto"}. Acertos: <b>${cAcertos}</b>`;
+    setTimeout(sorteiaClas,900);
+  });
+});
+sorteiaClas();
+
+/* ============ 4 · Número misto ============ */
+grupoPizzas($("#mistoDemo"),21,8,80);
+function atualizaMisto(){
+  const N=+$("#miN").value,P=+$("#miP").value,D=+$("#miD").value;
+  $("#miNVal").textContent=N;$("#miDVal").textContent=D;
+  const p=Math.min(P,D-1);$("#miP").max=D-1;$("#miPVal").textContent=p;
+  const cont=$("#miFig");cont.innerHTML="";
+  for(let i=0;i<N;i++)cont.appendChild(pizza(D,D,80));
+  cont.appendChild(pizza(D,p,80));
+  const impNum=N*D+p;
+  $("#miSaida").innerHTML=`Número misto: <b class="ok">${N} ${p}/${D}</b> — lê-se ${UNI[N]} ${N>1?"inteiros":"inteiro"} e ${lerFracao(p,D)}.<br>Se eu contar todas as fatias pintadas: <b>${impNum}</b> fatias de ${D} → fração imprópria <b class="ok">${impNum}/${D}</b>`;
+}
+["#miN","#miP","#miD"].forEach(id=>$(id).addEventListener("input",atualizaMisto));
+atualizaMisto();
+
+/* ============ 5 · Misto → imprópria ============ */
+$("#m2iBtn").addEventListener("click",()=>{
+  const I=+$("#m2iInt").value||0,N=+$("#m2iNum").value||0,D=+$("#m2iDen").value||1;
+  if(D<1){$("#m2iSaida").textContent="O denominador precisa ser 1 ou maior.";return;}
+  const mult=I*D, soma=mult+N;
+  $("#m2iSaida").innerHTML=
+   `Passo 1 — multiplico o inteiro pelo denominador: <b>${I} × ${D} = ${mult}</b><br>`+
+   `Passo 2 — somo com o numerador: <b>${mult} + ${N} = ${soma}</b><br>`+
+   `Passo 3 — esse total vira o numerador.<br>`+
+   `Passo 4 — o denominador continua <b>${D}</b>.<br>`+
+   `Resultado: <b class="ok">${soma}/${D}</b>`;
+});
+$("#m2iBtn").click();
+
+/* ============ 6 · Imprópria → misto ============ */
+$("#i2mBtn").addEventListener("click",()=>{
+  const N=+$("#i2mNum").value||0,D=+$("#i2mDen").value||1;
+  const q=Math.floor(N/D),r=N%D;
+  let fim = r===0
+    ? `Resultado: <b class="ok">${q}</b> — o resto foi zero, então é um inteiro exato (fração aparente).`
+    : `Resultado: <b class="ok">${q} ${r}/${D}</b> — lê-se ${UNI[q]||q} ${q>1?"inteiros":"inteiro"} e ${lerFracao(r,D)}.`;
+  $("#i2mSaida").innerHTML=
+   `Passo 1 — divido: <b>${N} ÷ ${D}</b><br>`+
+   `Passo 2 — o quociente é a parte inteira: <b>${q}</b><br>`+
+   `Passo 3 — o resto vira o numerador: <b>${r}</b><br>`+
+   `Passo 4 — o denominador continua <b>${D}</b>.<br>`+fim;
+});
+$("#i2mBtn").click();
+
+/* ============ 7 · Equivalentes ============ */
+let eqN=1,eqD=2;
+function barra(cont,n,d){
+  cont.innerHTML="";
+  for(let i=0;i<d;i++){const s=document.createElement("div");if(i<n)s.className="cheio";cont.appendChild(s);}
+}
+function atualizaEq(){
+  const m=+$("#eqM").value;$("#eqMVal").textContent=m;
+  barra($("#eqBarra1"),eqN,eqD);
+  barra($("#eqBarra2"),eqN*m,eqD*m);
+  $("#eqSaida").innerHTML=
+    `<b class="ok">${eqN}/${eqD}</b> = <b class="ok">${eqN*m}/${eqD*m}</b><br>`+
+    `Multipliquei em cima: ${eqN} × ${m} = <b>${eqN*m}</b> · e embaixo: ${eqD} × ${m} = <b>${eqD*m}</b>.<br>`+
+    `As duas barras pintam o mesmo pedaço — só mudou o tamanho das fatias.`;
+}
+document.querySelectorAll("#eqBase .chip").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("#eqBase .chip").forEach(c=>c.classList.remove("sel"));
+    b.classList.add("sel");eqN=+b.dataset.n;eqD=+b.dataset.d;atualizaEq();
+  });
+});
+$("#eqM").addEventListener("input",atualizaEq);
+atualizaEq();
+
+/* ============ 8 · Simplificador ============ */
+function simplificar(){
+  let n=+$("#simNum").value||1,d=+$("#simDen").value||1;
+  const n0=n,d0=d;
+  let linhas=[],passo=1;
+  while(true){
+    let div=0;
+    for(let k=2;k<=Math.min(n,d);k++){if(n%k===0&&d%k===0){div=k;break;}}
+    if(!div)break;
+    linhas.push(`Passo ${passo++} — os dois são divisíveis por <b>${div}</b>: ${n} ÷ ${div} = <b>${n/div}</b> e ${d} ÷ ${div} = <b>${d/div}</b> → <b>${n/div}/${d/div}</b>`);
+    n=n/div;d=d/div;
+  }
+  let out = linhas.length? linhas.join("<br>") : `Nenhum número além do 1 divide os dois ao mesmo tempo.`;
+  out += `<br>Fração irredutível: <b class="ok">${n}/${d}</b>`;
+  if(linhas.length) out += `<br>Ou seja: <b>${n0}/${d0}</b> e <b>${n}/${d}</b> são frações equivalentes.`;
+  $("#simSaida").innerHTML=out;
+}
+$("#simBtn").addEventListener("click",simplificar);
+$("#simEx").addEventListener("click",()=>{$("#simNum").value=16;$("#simDen").value=24;simplificar();});
+simplificar();
+
+/* ============ QUESTIONÁRIO ============ */
+const F=(n,d)=>`<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const questoes=[
+ {t:"mc",p:`Na fração ${F(4,9)}, o número 9 é chamado de:`,o:["Numerador","Denominador","Quociente","Resto"],c:1,
+  e:"O número de baixo é o denominador: ele diz em quantas partes iguais o todo foi dividido."},
+ {t:"mc",p:`Uma barra de chocolate foi dividida em 8 pedaços iguais e você comeu 3. Que fração você comeu?`,o:[`${F(8,3)}`,`${F(3,8)}`,`${F(3,5)}`,`${F(5,8)}`],c:1,
+  e:"Peguei 3 partes de um total de 8 → 3/8. O total vai sempre embaixo."},
+ {t:"mc",p:`Como se lê ${F(5,9)}?`,o:["Cinco novos","Cinco nonos","Nove quintos","Cinco nove avos"],c:1,
+  e:"Denominador 9 tem nome próprio: nonos. Só usamos 'avos' de 11 em diante."},
+ {t:"mc",p:`Como se lê ${F(3,12)}?`,o:["Três doze avos","Três doceavos","Três décimos","Doze terços"],c:0,
+  e:"Como o denominador passou de 10, ele vira 'doze avos'."},
+ {t:"mc",p:`A fração ${F(7,4)} é classificada como:`,o:["Própria","Imprópria","Aparente","Equivalente"],c:1,
+  e:"O numerador (7) é maior que o denominador (4) e a divisão deixa resto — imprópria. Ela vale mais que 1 inteiro."},
+ {t:"mc",p:`Qual destas frações é APARENTE?`,o:[`${F(3,7)}`,`${F(9,4)}`,`${F(10,5)}`,`${F(2,9)}`],c:2,
+  e:"10 ÷ 5 = 2 exatamente, sem resto. Ela esconde um número inteiro, por isso é aparente."},
+ {t:"mc",p:`Qual destas frações vale MENOS que 1 inteiro?`,o:[`${F(6,6)}`,`${F(5,6)}`,`${F(8,3)}`,`${F(12,4)}`],c:1,
+  e:"Em 5/6 o de cima é menor que o de baixo: é uma fração própria, então ainda falta um pedaço para completar o inteiro."},
+ {t:"mc",p:`João pintou 2 círculos inteiros e mais 3 partes de um terceiro círculo dividido em 4 partes iguais. Que número misto ele formou?`,o:["2 3/4","3 2/4","2 4/3","4 2/3"],c:0,
+  e:"Os círculos completos formam a parte inteira (2) e o que sobrou vira a fração (3/4)."},
+ {t:"txt",p:`Transforme o número misto 3 <sup>2</sup>/<sub>5</sub> em fração imprópria. (Escreva assim: 12/7)`,a:["17/5"],
+  e:"3 × 5 = 15; 15 + 2 = 17. O denominador continua 5 → 17/5."},
+ {t:"mc",p:`Ao transformar 4 <sup>1</sup>/<sub>6</sub> em fração imprópria, o denominador do resultado será:`,o:["4","6","24","25"],c:1,
+  e:"O denominador nunca muda nessa transformação — o tamanho da fatia continua o mesmo."},
+ {t:"txt",p:`Transforme ${F(17,3)} em número misto. (Escreva assim: 2 1/4)`,a:["5 2/3","52/3"],
+  e:"17 ÷ 3 = 5 com resto 2. O quociente 5 é a parte inteira e o resto 2 vira o numerador → 5 2/3."},
+ {t:"mc",p:`Ao transformar ${F(20,5)} em número misto, o que acontece?`,o:["Dá 4, sem fração nenhuma","Dá 4 1/5","Dá 5 1/4","Não é possível transformar"],c:0,
+  e:"20 ÷ 5 = 4 com resto zero. Sem resto, não sobra fração: é uma fração aparente que vale o inteiro 4."},
+ {t:"mc",p:`Qual fração é equivalente a ${F(2,3)}?`,o:[`${F(4,5)}`,`${F(6,9)}`,`${F(3,2)}`,`${F(4,3)}`],c:1,
+  e:"Multipliquei o de cima e o de baixo por 3: 2×3=6 e 3×3=9. Multiplicar os dois pelo mesmo número não muda o valor."},
+ {t:"mc",p:`Para descobrir se 51 é divisível por 3, o que devo fazer?`,o:["Ver se termina em 0 ou 5","Somar 5 + 1 e ver se dá um número da tabuada do 3","Ver se é par","Dividir por 2 duas vezes"],c:1,
+  e:"5 + 1 = 6, que está na tabuada do 3. Logo, 51 é divisível por 3."},
+ {t:"txt",p:`Escreva ${F(16,24)} na forma irredutível. (Escreva assim: 1/2)`,a:["2/3"],
+  e:"Dividindo os dois por 8: 16÷8 = 2 e 24÷8 = 3 → 2/3. Também dá para ir aos poucos: 16/24 → 8/12 → 4/6 → 2/3."},
+ {t:"mc",p:`Qual destas frações JÁ está na forma irredutível?`,o:[`${F(9,12)}`,`${F(10,25)}`,`${F(5,7)}`,`${F(14,4)}`],c:2,
+  e:"Não existe nenhum número (fora o 1) que divida 5 e 7 ao mesmo tempo. As outras dão para simplificar."}
+];
+
+const respondidas=new Array(questoes.length).fill(null);
+function normaliza(s){return s.toLowerCase().replace(/\s+/g," ").trim().replace(/\s*\/\s*/g,"/");}
+
+function montaQuiz(){
+  const lista=$("#listaQ");lista.innerHTML="";
+  questoes.forEach((q,i)=>{
+    const div=document.createElement("div");div.className="q";
+    let html=`<div class="qnum">Questão ${i+1} de ${questoes.length}</div><div class="enunciado">${q.p}</div>`;
+    if(q.t==="mc"){
+      html+=`<div class="ops">`+q.o.map((o,j)=>`<button class="op" data-i="${i}" data-j="${j}"><span class="letra">${"ABCD"[j]}</span><span>${o}</span></button>`).join("")+`</div>`;
+    }else{
+      html+=`<div class="resposta-livre"><input class="entrada" style="width:120px" type="text" id="txt${i}" placeholder="?/?" aria-label="sua resposta"><button class="btn mini" data-txt="${i}">Responder</button></div>`;
+    }
+    html+=`<div class="feedback" id="fb${i}"></div>`;
+    div.innerHTML=html;lista.appendChild(div);
+  });
+
+  lista.querySelectorAll(".op").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.dataset.i,j=+b.dataset.j,q=questoes[i];
+      if(respondidas[i]!==null)return;
+      respondidas[i]=(j===q.c);
+      const bloco=b.closest(".q");
+      bloco.querySelectorAll(".op").forEach((o,k)=>{
+        o.disabled=true;
+        if(k===q.c)o.classList.add("certo");
+        else if(k===j)o.classList.add("errado");
+      });
+      const fb=bloco.querySelector(".feedback");
+      fb.className="feedback mostrar "+(j===q.c?"bom":"ruim");
+      fb.innerHTML=(j===q.c?"<b>Correto!</b> ":"<b>Quase.</b> ")+q.e;
+      atualizaBarra();
+    });
+  });
+  lista.querySelectorAll("[data-txt]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.dataset.txt,q=questoes[i];
+      if(respondidas[i]!==null)return;
+      const v=normaliza($("#txt"+i).value||"");
+      if(!v)return;
+      const ok=q.a.some(a=>normaliza(a)===v);
+      respondidas[i]=ok;
+      const fb=$("#fb"+i);
+      fb.className="feedback mostrar "+(ok?"bom":"ruim");
+      fb.innerHTML=(ok?"<b>Correto!</b> ":`<b>Quase.</b> A resposta é <b>${q.a[0]}</b>. `)+q.e;
+      $("#txt"+i).disabled=true;b.disabled=true;
+      atualizaBarra();
+    });
+  });
+  atualizaBarra();
+}
+function atualizaBarra(){
+  const feitas=respondidas.filter(r=>r!==null).length;
+  $("#barra").style.width=(feitas/questoes.length*100)+"%";
+}
+$("#btnResultado").addEventListener("click",()=>{
+  const feitas=respondidas.filter(r=>r!==null).length;
+  const acertos=respondidas.filter(r=>r===true).length;
+  const p=$("#placar");
+  let msg;
+  if(feitas<questoes.length) msg=`Faltam <b>${questoes.length-feitas}</b> questões. Vale a pena responder todas antes de fechar a nota!`;
+  else if(acertos>=14) msg="Você domina frações. Pode partir para soma e subtração de frações com tranquilidade.";
+  else if(acertos>=10) msg="Bom trabalho! Revise as etapas das questões que erraram e refaça o questionário.";
+  else msg="Volte nas etapas 3, 5 e 6 do laboratório, brinque com os controles e tente de novo. Você chega lá.";
+  p.innerHTML=`<div class="eyebrow">Seu resultado</div><div class="nota">${acertos}/${questoes.length}</div><p style="margin:10px 0 0">${msg}</p>`;
+  p.classList.add("mostrar");
+  p.scrollIntoView({block:"center"});
+});
+$("#btnRefazer").addEventListener("click",()=>{
+  respondidas.fill(null);
+  $("#placar").classList.remove("mostrar");
+  montaQuiz();
+  $("#quiz").scrollIntoView();
+});
+montaQuiz();
+</script>
+</body>
+</html>
